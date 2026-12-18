@@ -57,11 +57,10 @@ No environment variables are required (the app runs client-side with `localStora
 
 ## Project Links
 
-- Live Application: [Your Vercel URL]
+- Live Application:https://smart-roster-management-systems.vercel.app
 - GitHub Repository: https://github.com/bhumisurya/Smart-Roster-Management-System
-- Demo Video: [Google Drive Video URL]
-- Approach Note: [APPROACH.md](./APPROACH.md)
-- Project Audit Report: [PROJECT_AUDIT_REPORT.md](./PROJECT_AUDIT_REPORT.md)
+- Demo Video: https://drive.google.com/file/d/1B3WRKdziHTtXMjs-toeRsY92jzmMCJa6/view?usp=sharing
+- Project Audit Report: https://github.com/bhumisurya/Smart-Roster-Management-System/blob/main/PROJECT_AUDIT_REPORT.md
 
   ## Technology Stack
 
