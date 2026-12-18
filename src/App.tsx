@@ -19,6 +19,7 @@ import { RosterGrid } from './components/RosterGrid';
 import { ConflictPanel } from './components/ConflictPanel';
 import { TeamAndBrandsPanel } from './components/TeamAndBrandsPanel';
 import { ChangeSimulatorModal } from './components/ChangeSimulatorModal';
+import { AIAssistantPanel } from './components/AIAssistantPanel';
 import {
   AlertCircle,
   Calendar,
@@ -56,7 +57,7 @@ function loadInitialState(): AppState {
 
 export function App() {
   const [state, setState] = useState<AppState>(loadInitialState);
-  const [activeTab, setActiveTab] = useState<'ROSTER' | 'CONFLICTS' | 'MANAGE'>('ROSTER');
+  const [activeTab, setActiveTab] = useState<'ROSTER' | 'CONFLICTS' | 'MANAGE' | 'AI'>('ROSTER');
   const [isChangeModalOpen, setIsChangeModalOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
@@ -481,6 +482,16 @@ export function App() {
           >
             Team, Brands & Rules
           </button>
+          <button
+            onClick={() => setActiveTab('AI')}
+            className={`pb-2.5 text-sm font-semibold border-b-2 transition-colors ${
+              activeTab === 'AI'
+                ? 'border-indigo-600 text-indigo-700'
+                : 'border-transparent text-slate-500 hover:text-slate-700'
+            }`}
+          >
+            AI Assistant
+          </button>
         </div>
 
         {/* Tab Content */}
@@ -503,6 +514,8 @@ export function App() {
             onAssignBackup={handleAssignBackup}
           />
         )}
+
+        {activeTab === 'AI' && <AIAssistantPanel state={state} />}
 
         {activeTab === 'MANAGE' && (
           <TeamAndBrandsPanel
