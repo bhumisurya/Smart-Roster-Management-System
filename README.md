@@ -54,3 +54,137 @@ No environment variables are required (the app runs client-side with `localStora
 
 8. **If you had one additional week to work on this, what would you improve first?**
    - Add one-click "Auto-Assign Backup" from the conflict panel, fair weekly-off rotation tracking across months, and role-based approval workflows for Pod Leads.
+
+## Project Links
+
+- Live Application: [Your Vercel URL]
+- GitHub Repository: https://github.com/bhumisurya/Smart-Roster-Management-System
+- Demo Video: [Google Drive Video URL]
+- Approach Note: [APPROACH.md](./APPROACH.md)
+- Project Audit Report: [PROJECT_AUDIT_REPORT.md](./PROJECT_AUDIT_REPORT.md)
+
+  ## Technology Stack
+
+- Frontend: React 19, TypeScript
+- Styling: Tailwind CSS
+- Build Tool: Vite
+- Icons: Lucide React
+- Scheduling Engine: Deterministic constraint-based scheduling
+- Data Persistence: Browser localStorage
+- Testing: Vitest
+- Version Control: Git and GitHub
+- Deployment: Vercel
+
+  ## System Architecture
+
+The application follows a modular client-side architecture:
+
+- Presentation Layer: React components for roster views,
+  conflict management and employee management.
+- Data Layer: Employee, brand, pod, process and assignment models.
+- Scheduling Layer: Deterministic monthly roster generation.
+- Validation Layer: Mandatory coverage and preference validation.
+- Persistence Layer: Browser localStorage.
+- Export Layer: CSV generation.
+
+  ## Setup Instructions
+
+### Prerequisites
+
+- Node.js (version compatible with Vite 8)
+- npm
+- Git
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/bhumisurya/Smart-Roster-Management-System.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd Smart-Roster-Management-System
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Open http://localhost:5173 in your browser.
+
+### Production Build
+
+```bash
+npm run build
+```
+
+### Preview Production Build
+
+```bash
+npm run preview
+```
+
+No environment variables are required for the current
+client-side implementation.
+
+## Testing and Code Quality
+
+The scheduling engine includes unit tests using Vitest.
+
+Run automated tests:
+
+```bash
+npx vitest run
+```
+
+Run lint checks:
+
+```bash
+npm run lint
+```
+
+Verify production build:
+
+```bash
+npm run build
+```
+
+## Assumptions
+
+- Employee and brand information is fictional sample data.
+- Employees are grouped into operational pods.
+- Mandatory client coverage takes priority over preferred
+  weekly-off days.
+- Approved leaves and comp-offs are respected.
+- Backup assignments require operations manager approval.
+- Minimum staffing requirements are defined per brand-process.
+
+## Current Limitations
+
+- Data is persisted in browser localStorage rather than
+  a centralized relational database.
+- Cross-device synchronization and concurrent multi-user
+  editing are not currently supported.
+- The scheduling engine uses deterministic rules rather
+  than a global optimization solver.
+
+## Future Enhancements
+
+- PostgreSQL database with backend API integration.
+- Role-based authentication and authorization.
+- Multi-user roster management.
+- Fair weekly-off rotation across months.
+- Advanced scheduling optimization.
+- Automated notifications and approval workflows.
+  
